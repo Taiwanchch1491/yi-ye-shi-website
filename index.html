@@ -1,0 +1,2838 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>蛇王交易員 KING OF DIP — 市場吃人,我吃市場 | 結構交易者的決策框架</title>
+<meta name="description" content="市場吃人,我吃市場。蛇王交易員的方法論精要 — 為什麼大多數人輸給市場,不是因為看不準,而是世界觀錯了。加 WHATAPP 領取免費 PDF。">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-deep: #050811;
+  --bg-card: #0d1320;
+  --bg-card-2: #131a2b;
+  --teal: #00e5d4;
+  --teal-glow: #00e5d480;
+  --gold: #ffb800;
+  --gold-glow: #ffb80080;
+  --red-warn: #ff3860;
+  --text-primary: #f5f7fa;
+  --text-secondary: #a0aec0;
+  --text-muted: #6b7488;
+  --border: #1f2940;
+  --grid-line: rgba(0, 229, 212, 0.06);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: 'Noto Sans TC', sans-serif;
+  font-weight: 400;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ===== Background grid effect ===== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: 
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0, 229, 212, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(255, 184, 0, 0.05) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+main { position: relative; z-index: 1; }
+
+/* ===== Top warning bar ===== */
+.top-bar {
+  background: linear-gradient(90deg, var(--gold) 0%, #ff8c00 100%);
+  color: #000;
+  text-align: center;
+  padding: 8px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-family: 'JetBrains Mono', monospace;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* ===== Hero ===== */
+.hero {
+  min-height: auto;
+  display: block;
+  padding: 32px 16px 48px;
+  position: relative;
+}
+
+.hero-container {
+  max-width: 600px;
+  margin: 0 auto;
+  display: block;
+  width: 100%;
+}
+
+.hero-container-new {
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-text-block {
+  max-width: 600px;
+  margin: 32px auto 0;
+  padding: 0;
+}
+
+.hero-left {
+  position: relative;
+}
+
+.brand-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--teal);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 32px;
+  padding: 8px 16px;
+  border: 1px solid var(--teal);
+  background: rgba(0, 229, 212, 0.05);
+  box-shadow: 0 0 20px var(--teal-glow);
+}
+
+.brand-tag::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--teal);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--teal);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.hero-slogan {
+  font-family: 'Bebas Neue', 'Noto Sans TC', sans-serif;
+  font-size: clamp(28px, 8vw, 40px);
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+  color: var(--gold);
+  text-shadow: 0 0 30px var(--gold-glow);
+  line-height: 1.1;
+}
+
+.hero-slogan .pipe {
+  color: var(--teal);
+  margin: 0 12px;
+  font-weight: 400;
+}
+
+.hero-headline {
+  font-size: clamp(28px, 8vw, 42px);
+  font-weight: 900;
+  line-height: 1.2;
+  margin: 24px 0 20px;
+  letter-spacing: -0.5px;
+}
+
+.hero-headline .accent {
+  color: var(--teal);
+  text-shadow: 0 0 30px var(--teal-glow);
+  position: relative;
+}
+
+.hero-headline .strike {
+  position: relative;
+  color: var(--text-secondary);
+}
+
+.hero-headline .strike::after {
+  content: '';
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  top: 55%;
+  height: 6px;
+  background: var(--red-warn);
+  transform: rotate(-2deg);
+  box-shadow: 0 0 20px var(--red-warn);
+}
+
+.hero-sub {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+  line-height: 1.8;
+}
+
+.hero-sub strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.event-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--teal);
+  padding: 24px 28px;
+  margin-bottom: 32px;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.event-card::before {
+  content: 'LIVE';
+  position: absolute;
+  top: -12px;
+  right: 20px;
+  background: var(--red-warn);
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  letter-spacing: 2px;
+  box-shadow: 0 0 15px var(--red-warn);
+}
+
+.event-date {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  color: var(--gold);
+  text-align: center;
+  line-height: 1;
+  letter-spacing: 2px;
+}
+
+.event-date .month {
+  font-size: 16px;
+  display: block;
+  color: var(--text-secondary);
+  letter-spacing: 4px;
+  margin-bottom: 4px;
+}
+
+.event-info {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.event-info-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.event-info-row strong {
+  color: var(--text-primary);
+  min-width: 70px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--teal);
+  color: #000;
+  font-size: 18px;
+  font-weight: 900;
+  padding: 20px 40px;
+  text-decoration: none;
+  letter-spacing: 2px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+  box-shadow: 0 0 40px var(--teal-glow), inset 0 -4px 0 rgba(0, 0, 0, 0.2);
+  font-family: 'Noto Sans TC', sans-serif;
+}
+
+.cta-primary::after {
+  content: '→';
+  font-size: 22px;
+  transition: transform 0.2s;
+}
+
+.cta-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 50px var(--teal-glow), inset 0 -4px 0 rgba(0, 0, 0, 0.2);
+}
+
+.cta-primary:hover::after {
+  transform: translateX(4px);
+}
+
+.cta-note {
+  display: block;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.cta-group {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 18px 24px;
+  text-decoration: none;
+  letter-spacing: 1px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Noto Sans TC', sans-serif;
+}
+
+.cta-secondary:hover {
+  border-color: #ff0000;
+  color: #ff0000;
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+}
+
+.cta-secondary .yt-icon {
+  width: 20px;
+  height: 14px;
+  background: #ff0000;
+  border-radius: 3px;
+  position: relative;
+  display: inline-block;
+}
+
+.cta-secondary .yt-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-40%, -50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid white;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+}
+
+/* YouTube CTA in register section */
+.yt-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #ff0000;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  padding: 18px;
+  text-decoration: none;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+  transition: all 0.2s;
+}
+
+.yt-cta:hover {
+  background: #cc0000;
+  transform: translateY(-2px);
+}
+
+/* Reminder package list */
+.package-list {
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  padding: 24px;
+  margin-bottom: 28px;
+}
+
+.package-list-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.package-list-title::before {
+  content: '📦';
+  font-size: 16px;
+}
+
+.package-list ul {
+  list-style: none;
+}
+
+.package-list li {
+  padding: 8px 0 8px 28px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  position: relative;
+  line-height: 1.7;
+}
+
+.package-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--teal);
+  font-weight: 900;
+  font-size: 16px;
+}
+
+.package-list li strong {
+  color: var(--text-primary);
+}
+
+.exclusive-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: #000;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 2px 8px;
+  letter-spacing: 1px;
+  margin-left: 8px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.skip-link {
+  text-align: center;
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px dashed var(--border);
+}
+
+.skip-link p {
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+
+.skip-link a {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-color: var(--text-muted);
+  font-size: 13px;
+  transition: color 0.2s;
+}
+
+.skip-link a:hover {
+  color: #ff5555;
+}
+
+.hero-right {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-image-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+}
+
+.hero-image {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 0 60px rgba(0, 229, 212, 0.3));
+}
+
+/* Cinematic horizontal hero image */
+.hero-cinema {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 0 60px rgba(0, 229, 212, 0.2);
+}
+
+.hero-cinema img {
+  width: 100%;
+  display: block;
+}
+
+.hero-cinema::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 60%,
+    rgba(5, 8, 17, 0.4) 80%,
+    rgba(5, 8, 17, 0.95) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-cinema::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.1) 0px,
+      rgba(0, 0, 0, 0.1) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.5;
+}
+
+.hero-image-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  background: radial-gradient(circle, rgba(0, 229, 212, 0.2) 0%, transparent 70%);
+  z-index: -1;
+  animation: glow 4s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+
+.floating-stats {
+  position: absolute;
+  background: var(--bg-card);
+  border: 1px solid var(--teal);
+  padding: 12px 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  box-shadow: 0 0 20px var(--teal-glow);
+}
+
+.floating-stats.pos-1 {
+  top: 10%;
+  left: -10%;
+  border-color: var(--gold);
+  box-shadow: 0 0 20px var(--gold-glow);
+  animation: float 3s ease-in-out infinite;
+}
+
+.floating-stats.pos-2 {
+  bottom: 15%;
+  right: -8%;
+  animation: float 3s ease-in-out infinite 1.5s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.floating-stats .label {
+  color: var(--text-muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.floating-stats .value {
+  color: var(--gold);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.floating-stats.pos-2 .value {
+  color: var(--teal);
+}
+
+/* ===== Methodology Visualization ===== */
+.method-section {
+  padding: 140px 20px;
+  position: relative;
+}
+
+.method-card {
+  margin-top: 80px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--teal);
+  padding: 48px;
+  position: relative;
+}
+
+.method-card:nth-child(odd of .method-card) {
+  border-left-color: var(--gold);
+}
+
+.method-header {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 32px;
+  padding-bottom: 32px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.method-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 80px;
+  color: var(--gold);
+  line-height: 1;
+  letter-spacing: 2px;
+  text-shadow: 0 0 30px var(--gold-glow);
+  flex-shrink: 0;
+}
+
+.method-title-block h3 {
+  font-size: 32px;
+  font-weight: 900;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.method-title-block p {
+  color: var(--text-secondary);
+  font-size: 16px;
+  margin: 0;
+}
+
+.method-svg-wrap {
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  padding: 32px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.method-svg-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(5, 8, 17, 0.4) 100%);
+  pointer-events: none;
+}
+
+.method-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.method-explain p {
+  font-size: 16px;
+  line-height: 1.9;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.method-explain p strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.method-explain .text-red { color: var(--red-warn) !important; }
+.method-explain .text-teal { color: var(--teal) !important; text-shadow: 0 0 8px var(--teal-glow); }
+
+.method-quote {
+  border-left: 3px solid var(--teal);
+  padding: 16px 20px;
+  background: var(--bg-card-2);
+  margin-top: 24px !important;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px !important;
+  color: var(--text-primary) !important;
+  font-style: italic;
+}
+
+/* Comparison grid for predator vs gambler */
+.comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+  align-items: stretch;
+}
+
+.comp-card {
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  padding: 32px 28px;
+  position: relative;
+}
+
+.comp-gambler {
+  border-color: rgba(255, 56, 96, 0.3);
+}
+
+.comp-predator {
+  border-color: var(--teal);
+  box-shadow: 0 0 30px rgba(0, 229, 212, 0.15);
+}
+
+.comp-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  filter: grayscale(0.4);
+}
+
+.comp-predator .comp-icon {
+  filter: none;
+}
+
+.comp-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.comp-gambler .comp-label { color: var(--red-warn); }
+.comp-predator .comp-label { color: var(--teal); }
+
+.comp-quote {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed var(--border);
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.comp-predator .comp-quote {
+  color: var(--text-primary);
+}
+
+.comp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.comp-list li {
+  padding: 10px 0 10px 24px;
+  position: relative;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.comp-list li strong {
+  color: var(--text-primary);
+}
+
+.comp-gambler .comp-list li::before {
+  content: '✕';
+  position: absolute;
+  left: 0;
+  color: var(--red-warn);
+  font-weight: 900;
+  font-size: 14px;
+}
+
+.comp-predator .comp-list li::before {
+  content: '◆';
+  position: absolute;
+  left: 0;
+  color: var(--teal);
+  font-size: 12px;
+  top: 13px;
+}
+
+.comp-result {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.comp-result-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.comp-result-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 2px;
+}
+
+.comp-result-value.gambler {
+  color: var(--red-warn);
+  text-shadow: 0 0 15px rgba(255, 56, 96, 0.4);
+}
+
+.comp-result-value.predator {
+  color: var(--gold);
+  text-shadow: 0 0 15px var(--gold-glow);
+}
+
+.comp-vs {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  color: var(--text-muted);
+  letter-spacing: 3px;
+  align-self: center;
+  padding: 0 8px;
+  position: relative;
+}
+
+.comp-vs::before, .comp-vs::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  height: 60px;
+  background: var(--border);
+}
+
+.comp-vs::before { top: -70px; transform: translateX(-50%); }
+.comp-vs::after { bottom: -70px; transform: translateX(-50%); }
+
+
+/* ===== Dual Comparison (圖2 風格) ===== */
+.dual-comparison {
+  margin-bottom: 32px;
+}
+
+.dual-section-label {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.dual-label-pill {
+  display: inline-block;
+  background: var(--bg-card-2);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 8px 24px;
+  border-radius: 100px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  box-shadow: 0 0 20px rgba(255, 184, 0, 0.2);
+}
+
+.dual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.dual-card {
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  padding: 32px 28px;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.dual-gambler {
+  border-color: rgba(255, 56, 96, 0.4);
+}
+
+.dual-gambler:hover {
+  border-color: var(--red-warn);
+  box-shadow: 0 0 30px rgba(255, 56, 96, 0.15);
+}
+
+.dual-predator {
+  border-color: rgba(0, 229, 212, 0.4);
+}
+
+.dual-predator:hover {
+  border-color: var(--teal);
+  box-shadow: 0 0 30px rgba(0, 229, 212, 0.2);
+}
+
+.dual-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.dual-card-icon {
+  font-size: 22px;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 900;
+}
+
+.dual-gambler .dual-card-icon {
+  background: rgba(255, 56, 96, 0.15);
+  color: var(--red-warn);
+  border: 1px solid var(--red-warn);
+}
+
+.dual-predator .dual-card-icon {
+  background: rgba(0, 229, 212, 0.15);
+  color: var(--teal);
+  border: 1px solid var(--teal);
+}
+
+.dual-card-header h4 {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  margin: 0;
+  flex: 1;
+}
+
+.dual-gambler .dual-card-header h4 {
+  color: var(--red-warn);
+}
+
+.dual-predator .dual-card-header h4 {
+  color: var(--teal);
+}
+
+.dual-card-desc {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}
+
+.dual-card-desc strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.dual-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.dual-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dual-bar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dual-bar-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.dual-bar-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 2px 10px;
+  border-radius: 4px;
+}
+
+.dual-bar-tag.bad {
+  color: var(--red-warn);
+  background: rgba(255, 56, 96, 0.1);
+  border: 1px solid rgba(255, 56, 96, 0.3);
+}
+
+.dual-bar-tag.good {
+  color: var(--teal);
+  background: rgba(0, 229, 212, 0.1);
+  border: 1px solid rgba(0, 229, 212, 0.3);
+}
+
+.dual-bar-track {
+  height: 6px;
+  background: var(--bg-card-2);
+  border-radius: 100px;
+  overflow: hidden;
+  position: relative;
+}
+
+.dual-bar-fill {
+  height: 100%;
+  border-radius: 100px;
+  transition: width 1s ease-out;
+}
+
+.dual-bar-fill.bad {
+  background: linear-gradient(90deg, #ff3860 0%, #ff8c5c 100%);
+  box-shadow: 0 0 8px rgba(255, 56, 96, 0.5);
+}
+
+.dual-bar-fill.good {
+  background: linear-gradient(90deg, #00e5d4 0%, #00ffd4 100%);
+  box-shadow: 0 0 8px rgba(0, 229, 212, 0.5);
+}
+
+.dual-conclusion {
+  margin-top: 24px;
+  padding: 14px 16px;
+  border-radius: 6px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.dual-conclusion.bad {
+  background: rgba(255, 56, 96, 0.08);
+  border: 1px solid rgba(255, 56, 96, 0.25);
+  color: var(--red-warn);
+}
+
+.dual-conclusion.good {
+  background: rgba(0, 229, 212, 0.08);
+  border: 1px solid rgba(0, 229, 212, 0.3);
+  color: var(--teal);
+}
+
+.dual-conc-icon {
+  font-weight: 900;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ===== Section base ===== */
+section {
+  padding: 80px 16px;
+  position: relative;
+}
+
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ===== Video Block (從 Bitunix 頁拿) ===== */
+.video-block {
+  margin-bottom: 32px;
+}
+
+.video-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.video-label::before {
+  content: '▶';
+  font-size: 14px;
+}
+
+.video-wrap {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--teal);
+  box-shadow: 0 0 40px rgba(0, 229, 212, 0.2);
+}
+
+.video-wrap iframe,
+.video-wrap .video-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.video-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-card-2) 100%);
+  text-align: center;
+  padding: 32px;
+}
+
+.video-placeholder-icon {
+  width: 80px;
+  height: 80px;
+  background: var(--teal);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  box-shadow: 0 0 40px var(--teal-glow);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.video-placeholder-icon:hover {
+  transform: scale(1.1);
+}
+
+.video-placeholder-icon::after {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 24px solid #000;
+  border-top: 14px solid transparent;
+  border-bottom: 14px solid transparent;
+  margin-left: 6px;
+}
+
+.video-placeholder-title {
+  font-size: 18px;
+  font-weight: 900;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.video-placeholder-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+}
+
+/* ===== Inline CTA Insert (穿插在區段之間) ===== */
+.inline-cta-section {
+  padding: 60px 16px;
+  background: 
+    radial-gradient(ellipse at center, rgba(0, 229, 212, 0.08) 0%, transparent 70%),
+    var(--bg-deep);
+  text-align: center;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.inline-cta-section::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 2px;
+  background: var(--teal);
+  box-shadow: 0 0 15px var(--teal);
+}
+
+.inline-cta-headline {
+  font-size: clamp(20px, 4vw, 26px);
+  font-weight: 900;
+  margin-bottom: 24px;
+  line-height: 1.5;
+  letter-spacing: -0.5px;
+}
+
+.inline-cta-headline .accent {
+  color: var(--teal);
+  text-shadow: 0 0 15px var(--teal-glow);
+}
+
+.inline-cta-headline .gold-accent {
+  color: var(--gold);
+  text-shadow: 0 0 15px var(--gold-glow);
+}
+
+.inline-cta-section .cta-primary {
+  max-width: 360px;
+  margin: 0 auto;
+  display: inline-flex;
+}
+
+.inline-cta-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+/* ===== Testimonials Wall (見證牆) ===== */
+.testimonial-section {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.testimonial-intro {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.testimonial-quote {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(18px, 3vw, 24px);
+  color: var(--gold);
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.testimonial-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.testimonial-card {
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  padding: 16px;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.testimonial-card:hover {
+  border-color: var(--teal);
+  box-shadow: 0 0 20px rgba(0, 229, 212, 0.15);
+}
+
+.testimonial-image {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background: var(--bg-card-2);
+  border: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-align: center;
+  padding: 16px;
+}
+
+.testimonial-image-real {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+}
+
+.testimonial-image-icon {
+  font-size: 32px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.testimonial-snippet {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.testimonial-snippet::before {
+  content: '"';
+  color: var(--teal);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  vertical-align: -4px;
+  margin-right: 4px;
+}
+
+.testimonial-disclaimer {
+  margin-top: 32px;
+  padding: 16px;
+  background: var(--bg-deep);
+  border: 1px dashed var(--text-muted);
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.7;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.5px;
+}
+
+.testimonial-more {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--teal);
+  letter-spacing: 0.6px;
+}
+
+.section-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--teal);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-tag::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--teal);
+  box-shadow: 0 0 10px var(--teal);
+}
+
+.section-title {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 900;
+  margin-bottom: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.section-title .gold { color: var(--gold); }
+.section-title .teal { color: var(--teal); }
+
+.section-sub {
+  font-size: 18px;
+  color: var(--text-secondary);
+  max-width: 640px;
+  margin-bottom: 64px;
+  line-height: 1.8;
+}
+
+/* ===== Pain points ===== */
+.pain-section {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.pain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 48px;
+}
+
+.pain-card {
+  background: var(--bg-card-2);
+  border: 1px solid var(--border);
+  padding: 40px 32px;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.pain-card:hover {
+  border-color: var(--red-warn);
+  transform: translateY(-4px);
+}
+
+.pain-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 80px;
+  color: var(--red-warn);
+  line-height: 1;
+  margin-bottom: 16px;
+  opacity: 0.4;
+  text-shadow: 0 0 30px rgba(255, 56, 96, 0.5);
+}
+
+.pain-title {
+  font-size: 22px;
+  font-weight: 900;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+.pain-desc {
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ===== Big quote ===== */
+.quote-section {
+  text-align: center;
+  padding: 160px 20px;
+  position: relative;
+}
+
+.quote-mark {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 200px;
+  color: var(--gold);
+  line-height: 0.5;
+  opacity: 0.3;
+  text-shadow: 0 0 60px var(--gold-glow);
+}
+
+.quote-text {
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 900;
+  line-height: 1.4;
+  max-width: 900px;
+  margin: 32px auto 24px;
+  letter-spacing: -0.5px;
+}
+
+.quote-text .strike-line {
+  position: relative;
+  color: var(--text-secondary);
+}
+
+.quote-text .strike-line::after {
+  content: '';
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  top: 50%;
+  height: 4px;
+  background: var(--red-warn);
+  transform: rotate(-2deg);
+  box-shadow: 0 0 15px var(--red-warn);
+}
+
+.quote-text .highlight {
+  color: var(--teal);
+  text-shadow: 0 0 30px var(--teal-glow);
+}
+
+.quote-author {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+/* ===== What you'll learn ===== */
+.learn-section {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.learn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  margin-top: 48px;
+  border: 1px solid var(--border);
+}
+
+.learn-item {
+  padding: 40px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-deep);
+  transition: all 0.3s;
+  position: relative;
+}
+
+.learn-item:nth-child(2n) { border-right: none; }
+.learn-item:nth-last-child(-n+2) { border-bottom: none; }
+
+.learn-item:hover {
+  background: var(--bg-card-2);
+}
+
+.learn-item:hover .learn-num {
+  color: var(--teal);
+  text-shadow: 0 0 20px var(--teal);
+}
+
+.learn-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  display: block;
+  transition: all 0.3s;
+}
+
+.learn-title {
+  font-size: 22px;
+  font-weight: 900;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.learn-desc {
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ===== Instructor ===== */
+.instructor-section {
+  padding: 140px 20px;
+}
+
+.instructor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.instructor-image-wrap {
+  position: relative;
+}
+
+.instructor-image-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  border: 2px solid var(--gold);
+  z-index: 0;
+  transform: translate(20px, 20px);
+  box-shadow: 0 0 30px var(--gold-glow);
+}
+
+.instructor-image {
+  width: 100%;
+  display: block;
+  position: relative;
+  z-index: 1;
+  border: 2px solid var(--teal);
+  filter: drop-shadow(0 0 30px rgba(0, 229, 212, 0.3));
+}
+
+.instructor-bio p {
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.instructor-bio p strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.instructor-bio .quote {
+  border-left: 3px solid var(--teal);
+  padding-left: 24px;
+  margin: 32px 0;
+  font-style: italic;
+  color: var(--text-primary);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* ===== Registration ===== */
+.register-section {
+  background: 
+    radial-gradient(ellipse at center, rgba(0, 229, 212, 0.1) 0%, transparent 70%),
+    var(--bg-deep);
+  text-align: center;
+  border-top: 2px solid var(--teal);
+  position: relative;
+}
+
+.register-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 4px;
+  background: var(--teal);
+  box-shadow: 0 0 30px var(--teal);
+}
+
+.register-card {
+  max-width: 540px;
+  margin: 48px auto 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 48px 40px;
+  text-align: left;
+}
+
+.register-card h3 {
+  font-size: 24px;
+  margin-bottom: 32px;
+  text-align: center;
+  font-weight: 900;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--teal);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.form-group input {
+  width: 100%;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 16px 18px;
+  font-size: 15px;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 15px var(--teal-glow);
+}
+
+.line-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #06c755;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  padding: 18px;
+  text-decoration: none;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+  transition: all 0.2s;
+}
+
+.line-cta:hover {
+  background: #05a647;
+  transform: translateY(-2px);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 24px 0;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.divider::before { margin-right: 16px; }
+.divider::after { margin-left: 16px; }
+
+.submit-btn {
+  width: 100%;
+  background: var(--gold);
+  color: #000;
+  font-size: 17px;
+  font-weight: 900;
+  padding: 18px;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 2px;
+  font-family: 'Noto Sans TC', sans-serif;
+  transition: all 0.2s;
+  box-shadow: 0 0 30px var(--gold-glow);
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 40px var(--gold-glow);
+}
+
+/* ===== FAQ ===== */
+.faq-section {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+}
+
+.faq-list {
+  max-width: 800px;
+  margin: 48px auto 0;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  padding: 28px 0;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.faq-item:first-child { border-top: 1px solid var(--border); }
+
+.faq-q {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.faq-q::before {
+  content: 'Q.';
+  color: var(--gold);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  flex-shrink: 0;
+}
+
+.faq-toggle {
+  margin-left: auto;
+  color: var(--teal);
+  font-size: 24px;
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+
+.faq-item.open .faq-toggle {
+  transform: rotate(45deg);
+}
+
+.faq-a {
+  color: var(--text-secondary);
+  margin-top: 16px;
+  margin-left: 44px;
+  font-size: 15px;
+  line-height: 1.9;
+  display: none;
+}
+
+.faq-item.open .faq-a {
+  display: block;
+}
+
+/* ===== Footer ===== */
+footer {
+  background: var(--bg-deep);
+  padding: 60px 20px 40px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.footer-brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.footer-slogan {
+  color: var(--text-muted);
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 32px;
+}
+
+.disclaimer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  text-align: left;
+}
+
+.disclaimer strong {
+  color: var(--gold);
+  display: block;
+  margin-bottom: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 2px;
+}
+
+.copyright {
+  margin-top: 32px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .hero-right { order: -1; }
+  .hero-image-wrap { max-width: 320px; }
+  .pain-grid { grid-template-columns: 1fr; }
+  .learn-grid { grid-template-columns: 1fr; }
+  .learn-item { border-right: none !important; }
+  .learn-item:nth-last-child(2) { border-bottom: 1px solid var(--border); }
+  .instructor-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .event-card { grid-template-columns: 1fr; gap: 16px; text-align: center; }
+  .event-info-row { justify-content: center; }
+  section { padding: 80px 20px; }
+  .method-card { padding: 32px 24px; }
+  .method-svg-wrap { padding: 16px; }
+  .method-num { font-size: 56px; }
+  .method-title-block h3 { font-size: 24px; }
+  .method-header { gap: 20px; padding-bottom: 24px; margin-bottom: 24px; }
+  .comparison-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .comp-vs {
+    padding: 8px 0;
+  }
+  .comp-vs::before, .comp-vs::after {
+    width: 60px;
+    height: 1px;
+    top: 50%;
+    bottom: auto;
+    transform: translateX(-50%) translateY(-50%);
+  }
+  .comp-vs::before { left: 50%; margin-left: -90px; }
+  .comp-vs::after { left: 50%; margin-left: 30px; }
+  .dual-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .dual-card { padding: 24px 20px; }
+  .dual-card-header h4 { font-size: 17px; }
+  .hero-text-block { padding: 0 16px; margin-top: 48px; }
+}
+
+@media (max-width: 600px) {
+  .hero-headline { font-size: 32px; }
+  .quote-text { font-size: 24px; }
+  .floating-stats { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Top Warning Bar -->
+<div class="top-bar">⚠ 投資有風險,本直播為交易方法論教學,不構成投資建議</div>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-container-new">
+
+      <!-- Cinematic Hero Banner -->
+      <div class="hero-cinema">
+        <img src="snake_king_hero_clean.png" alt="蛇王交易員 - 市場吃人,我吃市場">
+      </div>
+
+      <!-- Hero Text Below -->
+      <div class="hero-text-block">
+        <div class="brand-tag">SHE WANG TRADER · 蛇王交易員</div>
+        
+        <h1 class="hero-headline">
+          別人在<span class="strike">猜方向</span><br>
+          我在<span class="accent">等結構</span>
+        </h1>
+
+        <p class="hero-sub">
+          告訴你為什麼大多數交易者輸給市場,<strong>不是因為看不準,而是世界觀錯了</strong>。 
+          沒有話術,沒有截圖喊單,只有一套你可以帶走的決策框架。
+        </p>
+
+        <!-- Video Block -->
+        <div class="video-block">
+          <div class="video-label">市場吃人,我吃市場 · 5 分鐘看懂</div>
+          <div class="video-wrap">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/0rnZdpHA8X0?enablejsapi=1&origin=https%3A%2F%2Fwww.youtube.com" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+          </div>
+        </div>
+
+        <a href="#cta-bottom" class="cta-primary">立即加入蛇王學員群</a>
+        <span class="cta-note">// 加 WHATAPP 領取「蛇王方法論精要」PDF · 完全免費</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ PAIN POINTS ============ -->
+  <section class="pain-section">
+    <div class="container">
+      <div class="section-tag">PAIN POINTS · 你是不是也...</div>
+      <h2 class="section-title">如果你曾經有過這些念頭,<br>那這場直播<span class="teal">就是為你開的</span></h2>
+      
+      <div class="pain-grid">
+        <div class="pain-card">
+          <div class="pain-number">01</div>
+          <div class="pain-title">明明做了功課,還是被市場洗出場</div>
+          <div class="pain-desc">
+            指標看了、新聞讀了、線圖也畫了。
+            但每次進場好像都進在最高點、出在最低點 —— 你開始懷疑是不是市場故意跟你作對。
+          </div>
+        </div>
+
+        <div class="pain-card">
+          <div class="pain-number">02</div>
+          <div class="pain-title">看了一堆老師的方法,越學越亂</div>
+          <div class="pain-desc">
+            這個老師說要追勢,那個老師說要逆勢。 
+            這個說 5 分線最準,那個說只看日線。 
+            你不是學不會,你是被太多互相矛盾的訊息搞糊塗了。
+          </div>
+        </div>
+
+        <div class="pain-card">
+          <div class="pain-number">03</div>
+          <div class="pain-title">明知道不該做,手還是按下去</div>
+          <div class="pain-desc">
+            停損沒設、加碼攤平、看到別人賺錢就 FOMO 跳進去。 
+            你知道這些都是錯的,但真的下單那一刻,理智完全接不上手。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ BIG QUOTE ============ -->
+  <section class="quote-section">
+    <div class="container">
+      <div class="quote-text">
+        市場上 99% 的老師教你<span class="strike-line">預測</span><br>
+        我教你怎麼設計一個<br>
+        <span class="highlight">不需要預測的系統</span>
+      </div>
+      <div class="quote-author">— 蛇王交易員 · KING OF DIP</div>
+    </div>
+  </section>
+
+
+  <!-- ============ INLINE CTA #1 ============ -->
+  <section class="inline-cta-section">
+    <div class="container">
+      <div class="inline-cta-tag">// 對,就是這樣</div>
+      <h3 class="inline-cta-headline">
+        如果這句話打到你<br>下一步就是<span class="accent">看完整套方法論</span>
+      </h3>
+      <a href="#cta-bottom" class="cta-primary">立即加入蛇王學員群</a>
+    </div>
+  </section>
+
+
+  <!-- ============ METHODOLOGY VISUALIZATION ============ -->
+  <section class="method-section">
+    <div class="container">
+      <div class="section-tag">METHODOLOGY · 方法論的視覺化</div>
+      <h2 class="section-title">這套方法論<br>看一眼<span class="teal">就懂為什麼有用</span></h2>
+      <p class="section-sub">
+        我把交易的核心邏輯整理成四張圖。 
+        看完這三張圖,你會立刻明白為什麼<strong>勝率高的人不一定賺得到錢、勝率低的人反而能穩定獲利</strong>。
+      </p>
+
+      <!-- Visual 1: Asymmetric Payoff -->
+      <div class="method-card">
+        <div class="method-header">
+          <div class="method-num">01</div>
+          <div class="method-title-block">
+            <h3>結構性不對稱</h3>
+            <p>輸有限,贏無限 — 這才是真正的優勢來源</p>
+          </div>
+        </div>
+
+        <div class="method-svg-wrap">
+          <svg viewBox="0 0 800 400" class="method-svg" xmlns="http://www.w3.org/2000/svg">
+            <!-- Background grid -->
+            <defs>
+              <pattern id="grid1" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1f2940" stroke-width="0.5"/>
+              </pattern>
+              <linearGradient id="profitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#00e5d4;stop-opacity:0.6"/>
+                <stop offset="100%" style="stop-color:#00e5d4;stop-opacity:0"/>
+              </linearGradient>
+              <linearGradient id="lossGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#ff3860;stop-opacity:0"/>
+                <stop offset="100%" style="stop-color:#ff3860;stop-opacity:0.4"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="400" fill="url(#grid1)"/>
+
+            <!-- X axis (entry line) -->
+            <line x1="50" y1="200" x2="780" y2="200" stroke="#a0aec0" stroke-width="1.5" stroke-dasharray="5,5"/>
+            <text x="60" y="195" fill="#a0aec0" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">ENTRY</text>
+
+            <!-- Loss zone (bounded, below line) -->
+            <rect x="50" y="200" width="200" height="80" fill="url(#lossGrad)" stroke="#ff3860" stroke-width="1" stroke-dasharray="3,3"/>
+            <line x1="50" y1="280" x2="250" y2="280" stroke="#ff3860" stroke-width="2"/>
+            <text x="60" y="300" fill="#ff3860" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">STOP LOSS</text>
+            <text x="60" y="315" fill="#ff3860" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1">BOUNDED · 有界</text>
+
+            <!-- Loss arrow -->
+            <line x1="150" y1="210" x2="150" y2="270" stroke="#ff3860" stroke-width="2" marker-end="url(#arrowDown)"/>
+            <text x="160" y="245" fill="#ff3860" font-family="Bebas Neue, sans-serif" font-size="20" letter-spacing="2">L</text>
+
+            <!-- Profit zone (unbounded, above line, expanding) -->
+            <path d="M 250 200 L 450 180 L 600 140 L 750 60 L 750 200 Z" fill="url(#profitGrad)"/>
+            
+            <!-- Profit trajectory -->
+            <path d="M 250 200 Q 400 190, 500 170 T 750 60" stroke="#00e5d4" stroke-width="3" fill="none" filter="drop-shadow(0 0 8px #00e5d4)"/>
+            
+            <!-- Stars/sparks at the top (fat tail) -->
+            <text x="700" y="50" fill="#00e5d4" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">FAT TAIL</text>
+            <text x="700" y="65" fill="#00e5d4" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1">UNBOUNDED · 無界</text>
+            <circle cx="730" cy="80" r="3" fill="#00e5d4">
+              <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
+            </circle>
+
+            <!-- Profit R label -->
+            <text x="500" y="140" fill="#00e5d4" font-family="Bebas Neue, sans-serif" font-size="32" letter-spacing="2">R</text>
+            <text x="540" y="135" fill="#a0aec0" font-family="JetBrains Mono, monospace" font-size="10">→ ∞</text>
+
+            <!-- Time axis -->
+            <text x="780" y="220" fill="#6b7488" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="end" letter-spacing="2">TIME →</text>
+
+            <!-- Arrow markers -->
+            <defs>
+              <marker id="arrowDown" markerWidth="10" markerHeight="10" refX="5" refY="9" orient="auto">
+                <path d="M 0 0 L 5 9 L 10 0" fill="#ff3860"/>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="method-explain">
+          <p>
+            大多數人在交易時,<strong class="text-red">損失沒有上限</strong>(虧到爆倉)、<strong class="text-red">獲利反而被自己鎖死</strong>(看到一點利潤就跑)。 
+          </p>
+          <p>
+            一個好的交易系統,結構上應該是<strong class="text-teal">反過來的 — 損失被結構鎖死、獲利讓肥尾自由展開</strong>。 
+            這就叫「結構性不對稱」。 
+            它跟勝率無關 — 即使你只贏 30% 的單,只要每次贏的時候有機會跑出 5R、10R 的肥尾,長期下來你的曲線是向上的。
+          </p>
+          <p class="method-quote">
+            // 我不是在比誰看得準。我是在玩一場結構天生對我有利的遊戲。
+          </p>
+        </div>
+      </div>
+
+
+      <!-- Visual 2: ACDEF Points Strategy -->
+      <div class="method-card">
+        <div class="method-header">
+          <div class="method-num">02</div>
+          <div class="method-title-block">
+            <h3>ACDEF 點策略</h3>
+            <p>所有交易,只發生在這六個結構點上</p>
+          </div>
+        </div>
+
+        <div class="method-svg-wrap">
+          <svg viewBox="0 0 800 520" class="method-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid_acdef" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1f2940" stroke-width="0.5"/>
+              </pattern>
+              <filter id="glow_teal" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <rect width="800" height="520" fill="url(#grid_acdef)"/>
+
+            <!-- Top resistance line (F level) -->
+            <line x1="50" y1="120" x2="750" y2="120" stroke="#ffb800" stroke-width="1" stroke-dasharray="4,4" opacity="0.5"/>
+            <text x="55" y="115" fill="#ffb800" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2">RESISTANCE</text>
+
+            <!-- Bottom support line (B/E level) -->
+            <line x1="50" y1="400" x2="750" y2="400" stroke="#ff3860" stroke-width="1" stroke-dasharray="4,4" opacity="0.5"/>
+            <text x="55" y="415" fill="#ff3860" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2">SUPPORT</text>
+
+            <!-- A-B box (range / 猜頭摸底型) -->
+            <rect x="80" y="290" width="220" height="40" fill="#ff3860" opacity="0.06" stroke="#ff3860" stroke-width="1" stroke-dasharray="3,3"/>
+
+            <!-- Main wave path: A → B → C → D → E → F -->
+            <!-- A start, dip to B, recover to C, push up then pullback to D, drop to E, surge to F -->
+            <path d="M 100 310 
+                     Q 130 340, 160 380 
+                     L 200 400 
+                     Q 230 380, 270 340 
+                     L 300 320
+                     Q 340 280, 400 200
+                     L 440 240
+                     Q 470 280, 510 340
+                     L 560 400
+                     Q 600 360, 660 220
+                     L 720 130"
+                  stroke="#00e5d4" stroke-width="3" fill="none" filter="url(#glow_teal)"/>
+
+            <!-- Point A -->
+            <circle cx="100" cy="310" r="18" fill="#0d1320" stroke="#00e5d4" stroke-width="2"/>
+            <text x="100" y="316" fill="#00e5d4" font-family="Bebas Neue, sans-serif" font-size="20" text-anchor="middle" font-weight="bold">A</text>
+            <text x="100" y="265" fill="#ff3860" font-family="Noto Sans TC, sans-serif" font-size="13" text-anchor="middle" font-weight="700">猜頭摸底型</text>
+            <text x="100" y="280" fill="#a0aec0" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">RISKY</text>
+
+            <!-- Point B (with X mark) -->
+            <circle cx="200" cy="400" r="18" fill="#0d1320" stroke="#ff3860" stroke-width="2"/>
+            <text x="200" y="406" fill="#ff3860" font-family="Bebas Neue, sans-serif" font-size="20" text-anchor="middle" font-weight="bold">B</text>
+            <text x="200" y="445" fill="#ff3860" font-family="Bebas Neue, sans-serif" font-size="32" text-anchor="middle" font-weight="bold">✕</text>
+            <text x="200" y="470" fill="#ff3860" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle" letter-spacing="1">DON'T ENTER</text>
+
+            <!-- Point C -->
+            <circle cx="300" cy="320" r="18" fill="#0d1320" stroke="#00e5d4" stroke-width="2"/>
+            <text x="300" y="326" fill="#00e5d4" font-family="Bebas Neue, sans-serif" font-size="20" text-anchor="middle" font-weight="bold">C</text>
+            <text x="300" y="365" fill="#00e5d4" font-family="Noto Sans TC, sans-serif" font-size="13" text-anchor="middle" font-weight="700">啟動訊號型</text>
+            <text x="300" y="380" fill="#a0aec0" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">SIGNAL</text>
+
+            <!-- Pullback dashed arrow from peak to D -->
+            <path d="M 400 200 Q 420 220, 440 240" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4,3" fill="none" opacity="0.7"/>
+            <polygon points="440,240 433,233 437,247" fill="#a78bfa" opacity="0.7"/>
+
+            <!-- Point D -->
+            <circle cx="440" cy="240" r="18" fill="#0d1320" stroke="#a78bfa" stroke-width="2"/>
+            <text x="440" y="246" fill="#a78bfa" font-family="Bebas Neue, sans-serif" font-size="20" text-anchor="middle" font-weight="bold">D</text>
+            <text x="440" y="200" fill="#a78bfa" font-family="Noto Sans TC, sans-serif" font-size="13" text-anchor="middle" font-weight="700">拉回型</text>
+            <text x="440" y="215" fill="#a0aec0" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">PULLBACK</text>
+
+            <!-- Point E -->
+            <circle cx="560" cy="400" r="18" fill="#0d1320" stroke="#ffb800" stroke-width="2"/>
+            <text x="560" y="406" fill="#ffb800" font-family="Bebas Neue, sans-serif" font-size="20" text-anchor="middle" font-weight="bold">E</text>
+            <text x="560" y="447" fill="#ffb800" font-family="Noto Sans TC, sans-serif" font-size="13" text-anchor="middle" font-weight="700">回踩支撐</text>
+            <text x="560" y="463" fill="#a0aec0" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">RETEST</text>
+
+            <!-- Point F -->
+            <circle cx="720" cy="130" r="18" fill="#0d1320" stroke="#ffb800" stroke-width="2"/>
+            <text x="720" y="136" fill="#ffb800" font-family="Bebas Neue, sans-serif" font-size="20" text-anchor="middle" font-weight="bold">F</text>
+            <text x="720" y="90" fill="#ffb800" font-family="Noto Sans TC, sans-serif" font-size="13" text-anchor="middle" font-weight="700">追漲殺跌型</text>
+            <text x="720" y="105" fill="#a0aec0" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">BREAKOUT</text>
+
+            <!-- Pulsing convergence indicator on C and E (the "right" entries) -->
+            <circle cx="300" cy="320" r="22" fill="none" stroke="#00e5d4" stroke-width="1" opacity="0.6">
+              <animate attributeName="r" values="22;32;22" dur="2.5s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.6;0;0.6" dur="2.5s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="560" cy="400" r="22" fill="none" stroke="#ffb800" stroke-width="1" opacity="0.6">
+              <animate attributeName="r" values="22;32;22" dur="2.5s" repeatCount="indefinite" begin="0.5s"/>
+              <animate attributeName="opacity" values="0.6;0;0.6" dur="2.5s" repeatCount="indefinite" begin="0.5s"/>
+            </circle>
+          </svg>
+        </div>
+
+        <div class="method-explain">
+          <p>
+            交易看似有無數種策略,但拆到最底層,所有交易都只發生在這六個結構點上 — 
+            <strong>A、B、C、D、E、F</strong>。 
+            你的問題從來不是「下單方向」,而是「<strong class="text-teal">你站在哪個點上下單</strong>」。
+          </p>
+          <p>
+            不同點位代表不同的交易類型: 
+            <strong>A 是猜頭摸底</strong>(高風險)、 
+            <strong>B 是禁區</strong>(別碰)、 
+            <strong>C 是啟動訊號</strong>(我的進場)、 
+            <strong>D 是拉回型</strong>(需要等)、 
+            <strong>E 是回踩支撐</strong>(我的進場)、 
+            <strong>F 是追漲殺跌</strong>(風險高)。
+          </p>
+          <p>
+            <strong class="text-teal">同樣是「進場買入」,在 C/E 跟在 A/F 是兩個完全不同等級的交易。</strong> 
+            前者是順著結構,後者是逆著結構 — 結構不對,你怎麼下功夫都是徒勞。
+          </p>
+          <p class="method-quote">
+            // 我不在乎價格會漲還是跌,我只在乎現在價格落在哪個結構點上。
+          </p>
+        </div>
+      </div>
+
+
+      <!-- Visual 3: Momentum Discovery Strategy -->
+      <div class="method-card">
+        <div class="method-header">
+          <div class="method-num">03</div>
+          <div class="method-title-block">
+            <h3>動能發現策略</h3>
+            <p>盤久必噴、噴久必盤 — 利用動能轉換的時刻出手</p>
+          </div>
+        </div>
+
+        <div class="method-svg-wrap">
+          <svg viewBox="0 0 800 480" class="method-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid_mom" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1f2940" stroke-width="0.5"/>
+              </pattern>
+              <filter id="glow_mom" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <rect width="800" height="480" fill="url(#grid_mom)"/>
+
+            <!-- Three reference dashed lines -->
+            <!-- Bottom: 壓縮 zone -->
+            <line x1="40" y1="380" x2="280" y2="380" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.7"/>
+            <text x="40" y="370" fill="#a78bfa" font-family="Noto Sans TC, sans-serif" font-size="13" font-weight="700">壓縮 · 等噴發</text>
+            <text x="40" y="400" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2">PHASE 1 · COMPRESSION</text>
+
+            <!-- Middle: 斜率改變 -->
+            <line x1="280" y1="320" x2="500" y2="320" stroke="#ffb800" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.7"/>
+            <text x="290" y="350" fill="#ffb800" font-family="Noto Sans TC, sans-serif" font-size="13" font-weight="700">斜率改變 · 噴發</text>
+            <text x="290" y="365" fill="#ffb800" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2">PHASE 2 · IGNITION</text>
+
+            <!-- Top: 動能降低 -->
+            <line x1="500" y1="120" x2="760" y2="120" stroke="#ff3860" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.7"/>
+            <text x="500" y="110" fill="#ff3860" font-family="Noto Sans TC, sans-serif" font-size="13" font-weight="700">動能降低 · 反轉</text>
+            <text x="500" y="140" fill="#ff3860" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2">PHASE 3 · EXHAUSTION</text>
+
+            <!-- Phase 1: Compression (tight zigzag at bottom) -->
+            <path d="M 40 380 
+                     L 60 370 L 80 390 L 100 370 L 120 390 L 140 370 L 160 390 L 180 370 L 200 390 L 220 370 L 240 390 L 260 380"
+                  stroke="#00e5d4" stroke-width="2.5" fill="none" filter="url(#glow_mom)"/>
+
+            <!-- Phase 2: Ignition (rising slope with widening waves) -->
+            <path d="M 260 380
+                     Q 280 360, 300 340
+                     L 320 320 L 340 350 L 360 300 L 380 330 L 400 270 L 420 300 L 440 240 L 460 270 L 480 200"
+                  stroke="#00e5d4" stroke-width="2.5" fill="none" filter="url(#glow_mom)"/>
+
+            <!-- Phase 3: Exhaustion (large oscillation at top, then big drop) -->
+            <path d="M 480 200
+                     Q 510 130, 540 120 L 570 130 L 600 110 L 630 130 L 660 110 L 690 130
+                     L 720 200 L 750 350"
+                  stroke="#00e5d4" stroke-width="2.5" fill="none" filter="url(#glow_mom)"/>
+
+            <!-- Phase divider lines (vertical, very faint) -->
+            <line x1="260" y1="60" x2="260" y2="430" stroke="#a78bfa" stroke-width="1" stroke-dasharray="2,4" opacity="0.25"/>
+            <line x1="500" y1="60" x2="500" y2="430" stroke="#ffb800" stroke-width="1" stroke-dasharray="2,4" opacity="0.25"/>
+
+            <!-- Entry signal markers at the two transition points -->
+            <!-- Entry 1: end of compression / start of ignition -->
+            <circle cx="260" cy="380" r="14" fill="none" stroke="#ffb800" stroke-width="2"/>
+            <circle cx="260" cy="380" r="20" fill="none" stroke="#ffb800" stroke-width="1" opacity="0.5">
+              <animate attributeName="r" values="18;28;18" dur="2.5s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="0.5;0;0.5" dur="2.5s" repeatCount="indefinite"/>
+            </circle>
+            <text x="260" y="385" fill="#ffb800" font-family="Bebas Neue, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">→</text>
+            <text x="260" y="430" fill="#ffb800" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle" letter-spacing="1">ENTRY ①</text>
+
+            <!-- Entry 2: end of ignition / start of exhaustion -->
+            <circle cx="500" cy="160" r="14" fill="none" stroke="#ff3860" stroke-width="2"/>
+            <circle cx="500" cy="160" r="20" fill="none" stroke="#ff3860" stroke-width="1" opacity="0.5">
+              <animate attributeName="r" values="18;28;18" dur="2.5s" repeatCount="indefinite" begin="1s"/>
+              <animate attributeName="opacity" values="0.5;0;0.5" dur="2.5s" repeatCount="indefinite" begin="1s"/>
+            </circle>
+            <text x="500" y="165" fill="#ff3860" font-family="Bebas Neue, sans-serif" font-size="14" text-anchor="middle" font-weight="bold">←</text>
+            <text x="500" y="80" fill="#ff3860" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle" letter-spacing="1">EXIT / SHORT ②</text>
+          </svg>
+        </div>
+
+        <div class="method-explain">
+          <p>
+            價格走勢有一個天然規律: <strong>盤久必噴、噴久必盤</strong>。 
+            動能不會永遠維持單一狀態,它會在「壓縮 → 噴發 → 衰竭」之間循環。
+          </p>
+          <p>
+            真正會賺錢的人,<strong class="text-teal">不是猜方向</strong>,而是<strong class="text-teal">辨認動能轉換的那個臨界點</strong>:
+          </p>
+          <p>
+            ① <strong>壓縮太久 → 即將噴發</strong>:價格被擠壓在窄區間,所有掛單堆積;一旦突破,動能瞬間釋放 — <strong class="text-teal">這是進場點</strong>。 
+            ② <strong>噴發太久 → 動能衰竭</strong>:漲幅變平、波動變大、斜率不再延續 — <strong class="text-red">這是離場 / 反向點</strong>。
+          </p>
+          <p>
+            這套邏輯不需要你預測「會漲到多少」,只需要你<strong>觀察「現在是壓縮、噴發、還是衰竭」</strong>。 
+            動能本身就會告訴你下一步該做什麼。
+          </p>
+          <p class="method-quote">
+            // 我不交易方向,我交易狀態 — 從一個狀態進入下一個狀態的那個瞬間。
+          </p>
+        </div>
+      </div>
+
+
+      <!-- Visual 4: Predator vs Gambler -->
+      <div class="method-card">
+        <div class="method-header">
+          <div class="method-num">04</div>
+          <div class="method-title-block">
+            <h3>獵食者 vs 賭徒</h3>
+            <p>同一個市場,兩種完全不同的玩法</p>
+          </div>
+        </div>
+
+        <div class="dual-comparison">
+          <div class="dual-section-label">
+            <span class="dual-label-pill">CORE CONTRAST · 核心對照</span>
+          </div>
+
+          <div class="dual-grid">
+
+            <!-- LEFT: Gambler -->
+            <div class="dual-card dual-gambler">
+              <div class="dual-card-header">
+                <span class="dual-card-icon">⚠</span>
+                <h4>賭徒思維 · 慢性死亡</h4>
+              </div>
+              <p class="dual-card-desc">
+                把交易當成「猜方向」遊戲 — 看到價格就想下單、看到別人賺就 FOMO、虧到底才砍。 
+                結果是<strong>賺的時候賺一點點、虧的時候虧到底</strong> — 一種長期下來必輸的結構。
+              </p>
+              
+              <div class="dual-bars">
+                <div class="dual-bar-item">
+                  <div class="dual-bar-row">
+                    <span class="dual-bar-label">執行紀律</span>
+                    <span class="dual-bar-tag bad">極弱</span>
+                  </div>
+                  <div class="dual-bar-track">
+                    <div class="dual-bar-fill bad" style="width: 18%;"></div>
+                  </div>
+                </div>
+
+                <div class="dual-bar-item">
+                  <div class="dual-bar-row">
+                    <span class="dual-bar-label">長期存活</span>
+                    <span class="dual-bar-tag bad">低</span>
+                  </div>
+                  <div class="dual-bar-track">
+                    <div class="dual-bar-fill bad" style="width: 22%;"></div>
+                  </div>
+                </div>
+
+                <div class="dual-bar-item">
+                  <div class="dual-bar-row">
+                    <span class="dual-bar-label">系統韌性</span>
+                    <span class="dual-bar-tag bad">脆弱</span>
+                  </div>
+                  <div class="dual-bar-track">
+                    <div class="dual-bar-fill bad" style="width: 15%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dual-conclusion bad">
+                <span class="dual-conc-icon">⚠</span>
+                <span>賭徒思維 = 把選擇權交給情緒,最終被市場吞噬</span>
+              </div>
+            </div>
+
+
+            <!-- RIGHT: Predator -->
+            <div class="dual-card dual-predator">
+              <div class="dual-card-header">
+                <span class="dual-card-icon">◉</span>
+                <h4>獵食者思維 · 結構優先</h4>
+              </div>
+              <p class="dual-card-desc">
+                把交易當成「等結構成立」的工作 — 沒對齊就不出手、停損設在結構失效點、連虧時檢查自己而非換方法。 
+                結果是<strong>虧有上限、賺讓肥尾自由展開</strong> — 一種長期下來活得久的結構。
+              </p>
+
+              <div class="dual-bars">
+                <div class="dual-bar-item">
+                  <div class="dual-bar-row">
+                    <span class="dual-bar-label">執行紀律</span>
+                    <span class="dual-bar-tag good">極強</span>
+                  </div>
+                  <div class="dual-bar-track">
+                    <div class="dual-bar-fill good" style="width: 92%;"></div>
+                  </div>
+                </div>
+
+                <div class="dual-bar-item">
+                  <div class="dual-bar-row">
+                    <span class="dual-bar-label">長期存活</span>
+                    <span class="dual-bar-tag good">高</span>
+                  </div>
+                  <div class="dual-bar-track">
+                    <div class="dual-bar-fill good" style="width: 88%;"></div>
+                  </div>
+                </div>
+
+                <div class="dual-bar-item">
+                  <div class="dual-bar-row">
+                    <span class="dual-bar-label">系統韌性</span>
+                    <span class="dual-bar-tag good">強健</span>
+                  </div>
+                  <div class="dual-bar-track">
+                    <div class="dual-bar-fill good" style="width: 95%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dual-conclusion good">
+                <span class="dual-conc-icon">✓</span>
+                <span>獵食者思維 = 把選擇權交給結構,讓系統替你執行</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="method-explain">
+          <p>
+            <strong>差別不在誰看得比較準。</strong> 
+            賭徒跟獵食者用同一張線圖、同一個指標、同一套規則 — 結果天差地遠。
+          </p>
+          <p>
+            因為<strong class="text-teal">他們在玩兩個完全不同的遊戲</strong>: 
+            一個在賭運氣,一個在等結構。 
+            一個被市場的隨機性洗,一個讓市場的隨機性為自己工作。
+          </p>
+          <p class="method-quote">
+            // 市場吃人,我吃市場。 — 不是因為我比較聰明,是因為我選了一個對自己有利的玩法。
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============ WHAT YOU'LL LEARN ============ -->
+  <section class="learn-section">
+    <div class="container">
+      <div class="section-tag">AGENDA ·加入群組你會學習到</div>
+      <h2 class="section-title">我們<span class="gold">不教你預測</span><br>但會徹底改變你看待市場的方式</h2>
+      <p class="section-sub">
+        如果你期待聽到「下週看漲還是看跌」,我這邊可能會讓你失望。 
+        但如果你想知道為什麼自己一直賠錢、又該怎麼跳出這個循環 —— 你來對地方了。
+      </p>
+
+      <div class="learn-grid">
+        <div class="learn-item">
+          <span class="learn-num">// PART 01</span>
+          <div class="learn-title">為什麼「正期望值」是交易圈最大的誤導</div>
+          <div class="learn-desc">
+            這個被所有教科書奉為圭臬的概念,在開放性市場裡其實構成類別錯誤。 
+            我會告訴你真正該追求的是什麼。
+          </div>
+        </div>
+
+        <div class="learn-item">
+          <span class="learn-num">// PART 02</span>
+          <div class="learn-title">「結構性不對稱」:輸不爆但贏可以無限大</div>
+          <div class="learn-desc">
+            為什麼有些人明明勝率不到 50%,卻能長期穩定獲利? 
+            因為他們不在比勝率,而在玩一場結構天生對自己有利的遊戲。
+          </div>
+        </div>
+
+        <div class="learn-item">
+          <span class="learn-num">// PART 03</span>
+          <div class="learn-title">N字共振:獵物會自己走進埋伏</div>
+          <div class="learn-desc">
+            蛇不追獵物,蛇等獵物經過必經路徑。 
+            我會用實際案例帶你看,什麼叫「結構成立的那一刻」。
+          </div>
+        </div>
+
+        <div class="learn-item">
+          <span class="learn-num">// PART 04</span>
+          <div class="learn-title">停損不是價格,是結構 —— 99% 的人都設錯</div>
+          <div class="learn-desc">
+            你的停損為什麼總是被掃?因為你的停損點是你「能承受的金額」, 
+            而不是「市場結構被推翻的位置」。這是兩件根本不同的事。
+          </div>
+        </div>
+
+        <div class="learn-item">
+          <span class="learn-num">// PART 05</span>
+          <div class="learn-title">為什麼連虧 10 次你也不該放棄系統</div>
+          <div class="learn-desc">
+            真正會殺死你帳戶的,從來不是市場波動, 
+            是你在連虧時違背規則的那個瞬間。我會給你一個心理錨點。
+          </div>
+        </div>
+
+        <div class="learn-item">
+          <span class="learn-num">// PART 06</span>
+          <div class="learn-title">最後一件事:從「想通」到「做到」的鴻溝</div>
+          <div class="learn-desc">
+            這套方法論再清楚,沒有人幫你拉一把,你還是會在連虧第三次時自我懷疑。 
+            這就是為什麼我做了一個學員社群 — 不是教你怎麼賺,是陪你不被自己拖垮。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ INLINE CTA #2 ============ -->
+  <section class="inline-cta-section">
+    <div class="container">
+      <div class="inline-cta-tag">// 看完這套方法論</div>
+      <h3 class="inline-cta-headline">
+        想知道怎麼把它<br><span class="gold-accent">真的用到你的交易上</span>?
+      </h3>
+      <a href="#cta-bottom" class="cta-primary">立即加入蛇王學員群</a>
+    </div>
+  </section>
+
+
+  <!-- ============ INSTRUCTOR ============ -->
+  <section class="instructor-section">
+    <div class="container">
+      <div class="section-tag">ABOUT · 關於我</div>
+      <h2 class="section-title">講這套東西的人<br><span class="teal">不是要你信他</span>,是要你自己想通</h2>
+
+      <div class="instructor-grid" style="margin-top: 64px;">
+        <div class="instructor-bio">
+          <img src="snake_king_portrait.png" alt="蛇王交易員" class="instructor-image">
+        </div>
+
+        <div class="instructor-bio">
+          <p>
+            做了 <strong>10 年</strong>交易,輸過、贏過、爆倉過。 
+          </p>
+          <p>
+            走過所有彎路之後,我發現一件事 —— <strong>大多數老師教的是「方法」,但其實該被改變的是「世界觀」</strong>。
+          </p>
+          <div class="quote">
+            「我不覺得我比市場聰明。 
+            我只是知道,在某些結構成立的時刻,我有一個小小的不對稱優勢。 
+            我做的事情就是耐心等這些時刻,然後機械化地執行。」
+          </div>
+          <p>
+            不教你「明天會漲還是跌」。 
+            只教你建立一套<strong>不需要預測也能運作的決策系統</strong>。
+          </p>
+          <p>
+            這套東西,我寫成了一份完整的方法論文件
+            裡面有公理、有推論、有清楚標注「這套東西在什麼條件下會失效」。 
+            <strong>不是因為我謹慎,是因為一套不誠實標注邊界的系統,本身就不值得信任。</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ TESTIMONIALS WALL ============ -->
+  <section class="testimonial-section" id="testimonials">
+    <div class="container">
+      <div class="section-tag" style="justify-content: center;">VOICES · 學員的話</div>
+      <h2 class="section-title" style="text-align: center;">他們不是<br><span class="gold">「跟著我賺了多少」</span><br>而是「想通了什麼」</h2>
+      
+      <div class="testimonial-intro">
+        <p class="testimonial-quote">
+          // 真正的價值,從來不是賺了幾趴<br>是你看市場的方式被改寫了
+        </p>
+        <p class="testimonial-meta">REAL FEEDBACK · 真實學員回饋</p>
+      </div>
+
+      <!-- ⚠️ 這個區塊的圖片需要你親自貼上來 — 我先放佔位符 + 短摘 -->
+      <div class="testimonial-grid">
+
+        <div class="testimonial-card">
+          <img src="A1.jpg" alt="學員回饋 #01" class="testimonial-image-real">
+          <div class="testimonial-snippet">
+            蛇王是第一個讓我真的看懂結構的人。
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <img src="A2.jpg" alt="學員回饋 #02" class="testimonial-image-real">
+          <div class="testimonial-snippet">
+            終於有人不喊單,只教我自己思考。
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <img src="A3.jpg" alt="學員回饋 #03" class="testimonial-image-real">
+          <div class="testimonial-snippet">
+            從FOMO到等結構，交易終於回到可控。
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <img src="A4.jpg" alt="學員回饋 #04" class="testimonial-image-real">
+          <div class="testimonial-snippet">
+            不是學一套聖杯，而是學會一套可重複執行的思考系統。
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <img src="A5.jpg" alt="學員回饋 #05" class="testimonial-image-real">
+          <div class="testimonial-snippet">
+            學習路上最難得的，是有人陪你把觀念真的走通。
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <img src="A6.jpg" alt="學員回饋 #06" class="testimonial-image-real">
+          <div class="testimonial-snippet">
+            這裡不是單向教學，是可以提問、可以被接住的社群。
+          </div>
+        </div>
+
+      </div>
+
+      <div class="testimonial-disclaimer">
+        ⚠ 以上為學員針對「方法論觀念」的真實心得分享 · 不涉及任何具體投資績效或獲利數字<br>
+        個人交易結果因各自決策而異 · 過往觀念啟發不代表未來投資結果
+      </div>
+
+      <div class="testimonial-more">還有 300+ 真實心得分享，在群組等你來看</div>
+    </div>
+  </section>
+
+
+  <!-- ============ INLINE CTA #3 ============ -->
+  <section class="inline-cta-section">
+    <div class="container">
+      <div class="inline-cta-tag">// 你也想想通這件事嗎</div>
+      <h3 class="inline-cta-headline">
+        加 WHATAPP,我把<span class="accent">蛇王方法論精要</span><br>免費寄給你
+      </h3>
+      <a href="#cta-bottom" class="cta-primary">立即加入蛇王學員群</a>
+    </div>
+  </section>
+
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-tag">FAQ · 你可能在想的</div>
+      <h2 class="section-title">關於蛇王交易員,<br>你可能會問的幾件事</h2>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q">
+            蛇王到底在做什麼?是課程?是社群?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">
+            白話講: 
+            <strong>(1) 我整理了一套交易方法論</strong>(內部代號 v9.0),核心精要免費送 WHATAPP 加入的人; 
+            <strong>(2) 我經營一個 WHATAPP 討論群</strong>,持續分享觀念、回答問題、覆盤; 
+            <br><br>
+            <strong>沒有付費課程,沒有訂閱制收費</strong>。
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">
+            我是新手,跟得上嗎?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">
+            跟得上。 
+            這套東西不是技術指標課,是「世界觀重建」 — 不需要你懂任何複雜指標。 
+            <br><br>
+            反而,<strong>新手沒有錯誤的成見要清掉,有時候比老手還快進入狀況</strong>。 
+            老手反而要花一倍時間先「忘掉」過去學到的東西。
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">
+            我已經學過很多老師的方法,還需要再聽一個嗎?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">
+            如果你「學了很多但還是賠錢」,那你需要的不是再多一個方法,<strong>是換一個視角</strong>。 
+            <br><br>
+            蛇王跟其他老師最大的差別 — 我不教你「明天會漲還是跌」、不教你「跟著我的單下」、不教「100% 勝率聖杯」。 
+            <br><br>
+            我教你怎麼建立一個<strong>不需要預測、就能長期運作的決策系統</strong>。 
+            你可以選擇同意或不同意,但聽完之後你看市場的方式會不一樣。
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">
+            加 WHATAPP 之後會不會被瘋狂洗訊息?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">
+            不會。 
+            我每週最多發 2 則訊息,而且絕大多數是免費內容(拆迷思的觀念分享 / 市場結構覆盤)。 
+            <br><br>
+            你隨時可以退訂或封鎖 — <strong>我寧願你封鎖,也不想煩到你</strong>。
+          </div>
+        </div>
+
+      <div style="text-align: center; margin-top: 48px;">
+        <a href="#cta-bottom" class="cta-primary">沒問題了,我要加入</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="inline-cta-section" id="cta-bottom" style="padding: 100px 16px 120px; border-top: 2px solid var(--teal);">
+    <div class="container">
+      <div class="inline-cta-tag">// FINAL · 最後一段</div>
+      <h3 class="inline-cta-headline">
+        想清楚了嗎?<br>
+        加 WHATAPP 領<span class="accent">蛇王方法論精要</span><br>
+        或<span class="gold-accent">點擊進入說明頁</span>
+      </h3>
+      <p style="color: var(--text-secondary); font-size: 14px; margin: 16px auto 32px; max-width: 480px; line-height: 1.9;">
+        加 WHATAPP 完全免費,我會把方法論精要 PDF 寄給你;  
+        <strong style="color: var(--text-primary);">你選你舒服的。</strong>
+      </p>
+
+      <div style="max-width: 420px; margin: 0 auto;">
+        <a href="#" class="cta-primary" style="margin-bottom: 12px;">📱 加 WHATAPP 領方法論精要</a>
+        <a href="#" class="cta-primary" style="background: var(--gold); box-shadow: 0 0 40px var(--gold-glow);">🚀 點擊進入說明頁 →</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="footer-brand">蛇王交易員 KING OF DIP</div>
+    <div class="footer-slogan">市場吃人 · 我吃市場</div>
+    
+    <div class="disclaimer">
+      <strong>// IMPORTANT NOTICE · 重要聲明</strong>
+      本網站所提供之內容,僅為交易方法論之教學與經驗分享,<strong style="color: var(--text-primary); display: inline;">不構成任何投資建議、招攬或保證</strong>。 
+      所有投資與交易行為皆有風險,過往的市場表現與個人經驗不代表未來結果。 
+      參與者應根據自身財務狀況、風險承受能力及投資目標,獨立判斷並自行承擔投資結果。 
+      <br><br>
+      本人為加密貨幣交易平台之推薦合作夥伴,透過本頁連結開戶,本人將獲得推薦獎勵(由平台支付,不影響使用者開戶與交易成本)。本網站所提及之合作交易所為商業合作關係,<strong style="color: var(--text-primary); display: inline;">不影響教學內容之獨立性</strong>。 
+      <br><br>
+      加密貨幣交易具有<strong style="color: var(--red-warn); display: inline;">極高風險</strong>,可能導致全部本金虧損。學員心得分享僅為對方法論觀念的個人感受,不涉及具體投資績效或獲利保證。
+    </div>
+
+    <div class="copyright">
+      © 2026 蛇王交易員 KING OF DIP · ALL RIGHTS RESERVED
+    </div>
+  </footer>
+
+</main>
+
+<script>
+// YouTube embed hardening for WebView / strict privacy environments
+(() => {
+  const iframe = document.querySelector('.video-wrap iframe');
+  if (!iframe) return;
+
+  const safeOrigin = (location.origin && location.origin !== 'null')
+    ? location.origin
+    : 'https://www.youtube.com';
+
+  const base = 'https://www.youtube.com/embed/0rnZdpHA8X0';
+  const params = new URLSearchParams({
+    enablejsapi: '1',
+    origin: safeOrigin
+  });
+
+  iframe.src = `${base}?${params.toString()}`;
+})();
+
+// FAQ toggle
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.addEventListener('click', () => {
+    item.classList.toggle('open');
+  });
+});
+</script>
+
+</body>
+</html>
